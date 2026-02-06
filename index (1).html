@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Suhani 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #070b16;
+  --glass: rgba(255,255,255,0.08);
+  --pink: #ff4fa3;
+  --cyan: #5be7ff;
+  --text: #ffffff;
+  --muted: #c9c9d6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #121a35, var(--bg));
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* 🔐 Password Screen */
+#lock {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #121a35, var(--bg));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.lock-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  padding: 40px 30px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255,79,163,0.25);
+}
+
+.lock-card h2 {
+  margin-bottom: 10px;
+}
+
+.lock-card p {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.lock-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+.lock-card button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--cyan));
+  color: #000;
+}
+
+#error {
+  color: #ff7a7a;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Reel container */
+.reel {
+  height: 100vh;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  display: none;
+}
+
+section {
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,79,163,0.2);
+  animation: fadeUp 1.2s ease forwards;
+}
+
+h1 {
+  font-size: 2.3rem;
+  background: linear-gradient(90deg, var(--pink), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--cyan));
+  color: #000;
+  box-shadow: 0 0 25px rgba(255,79,163,0.6);
+}
+
+.memories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.memory {
+  padding: 15px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  font-size: 0.9rem;
+}
+
+.heart {
+  font-size: 4rem;
+  animation: pulse 1.4s infinite;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 Password Lock -->
+<div id="lock">
+  <div class="lock-card">
+    <h2>Private Surprise 💖</h2>
+    <p>Enter the password to continue</p>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="unlock()">Unlock ✨</button>
+    <div id="error">Wrong password 💔</div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<div class="reel">
+
+<section>
+  <div class="card">
+    <h1>Hey Suhani ✨</h1>
+    <p>Today isn’t ordinary. It’s the day someone truly special was born 💫</p>
+    <button onclick="scrollNext()">Swipe Up 💖</button>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Why You Matter 🌙</h2>
+    <p>Some people make life better just by existing— you’re one of them..</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Little Things ✨</h2>
+    <div class="memories">
+      <div class="memory">🌸 Your smile</div>
+      <div class="memory">💫 Your vibe</div>
+      <div class="memory">🌌 Your presence</div>
+      <div class="memory">💖 Your heart</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>A Wish For You 🎂</h2>
+    <p>You deserve beautiful things, Suhani.</p>
+  </div>
+</section>
+
+<section onmouseenter="startConfetti()">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Happy Birthday</h1>
+    <p>Suhani Saxena ✨<br>Stay amazing. Always.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* 🔑 CHANGE PASSWORD HERE */
+const correctPassword = "Panda";
+
+function unlock() {
+  const input = document.getElementById("password").value;
+  if (input === correctPassword) {
+    document.getElementById("lock").style.display = "none";
+    document.querySelector(".reel").style.display = "block";
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+
+function scrollNext() {
+  document.querySelector('.reel').scrollBy({
+    top: window.innerHeight,
+    behavior: 'smooth'
+  });
+}
+
+/* 🎉 Confetti */
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let confetti = [];
+
+function startConfetti() {
+  for (let i = 0; i < 250; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 2,
+      d: Math.random() * 10 + 10,
+      color: `hsl(${Math.random()*360},100%,60%)`,
+      tilt: Math.random() * 10
+    });
+  }
+  animateConfetti();
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetti.forEach((c, i) => {
+    ctx.beginPath();
+    ctx.fillStyle = c.color;
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+    c.y += c.d * 0.5;
+    c.x += Math.sin(c.tilt);
+    if (c.y > canvas.height) confetti.splice(i, 1);
+  });
+  if (confetti.length > 0) requestAnimationFrame(animateConfetti);
+}
+</script>
+
+</body>
+</html>
